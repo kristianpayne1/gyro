@@ -1,0 +1,14 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Export build output (if you ever export into the project folder)
+/builds/
+/export/
+
+# Steam dev app id — keep the 480 placeholder out of the repo
+steam_appid.txt
+
+# OS cruft
+.DS_Store
+Thumbs.db

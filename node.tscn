@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://cnjprgyg7uav7"]
+
+[ext_resource type="Script" uid="uid://0yeyc74c8ues" path="res://root.gd" id="1_sy5k4"]
+[ext_resource type="Script" uid="uid://ieo5mw5m1k10" path="res://maze.gd" id="2_j2q8x"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j2q8x"]
+rough = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_sy5k4"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_112p8"]
+size = Vector3(10, 1, 10)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_112p8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j2q8x"]
+albedo_color = Color(0.83033526, 0.83033514, 0.830335, 1)
+metallic = 1.0
+roughness = 0.33
+
+[sub_resource type="SphereMesh" id="SphereMesh_112p8"]
+material = SubResource("StandardMaterial3D_j2q8x")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_e2u21"]
+
+[node name="Root" type="Node3D" unique_id=239579919]
+script = ExtResource("1_sy5k4")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=800353827]
+transform = Transform3D(1, 0, 0, 0, 0.38107038, 0.92454606, 0, -0.92454606, 0.38107038, 0, 8, 4)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1843965130]
+transform = Transform3D(0.7372774, -0.26939097, 0.6195568, -0.21169358, 0.7787557, 0.5905296, -0.6415668, -0.5665403, 0.5171307, 4, 6.6593294, 4)
+light_energy = 2.0
+shadow_enabled = true
+
+[node name="Maze" type="Node3D" parent="." unique_id=217654761]
+script = ExtResource("2_j2q8x")
+
+[node name="Ground" type="StaticBody3D" parent="Maze" unique_id=1130518259]
+physics_material_override = SubResource("PhysicsMaterial_j2q8x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Maze/Ground" unique_id=1259123796]
+mesh = SubResource("BoxMesh_sy5k4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Maze/Ground" unique_id=1140187700]
+shape = SubResource("BoxShape3D_112p8")
+
+[node name="UI" type="Control" parent="." unique_id=1377614918]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Start" type="ColorRect" parent="UI" unique_id=474901268]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Center" type="VFlowContainer" parent="UI/Start" unique_id=683587397]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -201.0
+offset_top = -49.0
+offset_right = 201.0
+offset_bottom = 49.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StartLabel" type="Label" parent="UI/Start/Center" unique_id=790084170]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 48
+text = "Press \"A\" to start"
+
+[node name="WarningLabel" type="Label" parent="UI/Start/Center" unique_id=1223893272]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+
+[node name="Ball" type="RigidBody3D" parent="." unique_id=670365029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7559996, 0)
+physics_material_override = SubResource("PhysicsMaterial_112p8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ball" unique_id=1727529994]
+mesh = SubResource("SphereMesh_112p8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ball" unique_id=1456992458]
+shape = SubResource("SphereShape3D_e2u21")
