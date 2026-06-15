@@ -12,3 +12,5 @@ steam_appid.txt
 # OS cruft
 .DS_Store
 Thumbs.db
+
+~*
