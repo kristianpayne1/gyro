@@ -45,8 +45,9 @@ shadow_enabled = true
 [node name="Maze" type="Node3D" parent="." unique_id=217654761]
 script = ExtResource("2_j2q8x")
 
-[node name="Ground" type="StaticBody3D" parent="Maze" unique_id=1130518259]
+[node name="Ground" type="AnimatableBody3D" parent="Maze" unique_id=830645570]
 physics_material_override = SubResource("PhysicsMaterial_j2q8x")
+sync_to_physics = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Maze/Ground" unique_id=1259123796]
 mesh = SubResource("BoxMesh_sy5k4")
@@ -98,7 +99,7 @@ theme_override_colors/font_color = Color(1, 1, 0, 1)
 
 [node name="Ball" type="RigidBody3D" parent="." unique_id=670365029]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
-mass = 2.5
+mass = 50.0
 physics_material_override = SubResource("PhysicsMaterial_112p8")
 continuous_cd = true
 

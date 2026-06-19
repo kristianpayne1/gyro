@@ -1,5 +1,7 @@
 extends Node3D
 
+@export var max_tilt_degrees: float = 10.0
+
 var input_handle: int = 0
 var last_q := Quaternion.IDENTITY
 var reference_grav := Vector3.DOWN
@@ -67,5 +69,10 @@ func _physics_process(_delta: float) -> void:
 		return
 
 	var tilt := Quaternion(reference_grav, latest_gravity)
+
+	var max_tilt := deg_to_rad(max_tilt_degrees)
+	if tilt.get_angle() > max_tilt:
+		tilt = Quaternion(tilt.get_axis(), max_tilt)
+
 	last_q = last_q.slerp(tilt, 0.2)
 	transform.basis = Basis(last_q)
