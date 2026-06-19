@@ -2,17 +2,13 @@
 
 [ext_resource type="Script" uid="uid://0yeyc74c8ues" path="res://root.gd" id="1_sy5k4"]
 [ext_resource type="Script" uid="uid://ieo5mw5m1k10" path="res://maze.gd" id="2_j2q8x"]
+[ext_resource type="Script" uid="uid://dhpb7brjoqvp0" path="res://ground.gd" id="3_112p8"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j2q8x"]
 rough = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_sy5k4"]
-size = Vector3(10, 1, 10)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_112p8"]
-size = Vector3(10, 1, 10)
-
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_112p8"]
+rough = true
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_j2q8x"]
 frequency = 0.1208
@@ -35,7 +31,7 @@ radius = 0.25
 script = ExtResource("1_sy5k4")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=800353827]
-transform = Transform3D(1, 0, 0, 0, 0.38107038, 0.92454606, 0, -0.92454606, 0.38107038, 0, 8, 4)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 8, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1843965130]
 transform = Transform3D(0.7372774, -0.26939097, 0.6195568, -0.21169358, 0.7787557, 0.5905296, -0.6415668, -0.5665403, 0.5171307, 4, 6.6593294, 4)
@@ -48,12 +44,8 @@ script = ExtResource("2_j2q8x")
 [node name="Ground" type="AnimatableBody3D" parent="Maze" unique_id=830645570]
 physics_material_override = SubResource("PhysicsMaterial_j2q8x")
 sync_to_physics = false
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Maze/Ground" unique_id=1259123796]
-mesh = SubResource("BoxMesh_sy5k4")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Maze/Ground" unique_id=1140187700]
-shape = SubResource("BoxShape3D_112p8")
+script = ExtResource("3_112p8")
+ball_path = NodePath("../../Ball")
 
 [node name="UI" type="Control" parent="." unique_id=1377614918]
 layout_mode = 3
@@ -99,7 +91,6 @@ theme_override_colors/font_color = Color(1, 1, 0, 1)
 
 [node name="Ball" type="RigidBody3D" parent="." unique_id=670365029]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
-mass = 50.0
 physics_material_override = SubResource("PhysicsMaterial_112p8")
 continuous_cd = true
 
